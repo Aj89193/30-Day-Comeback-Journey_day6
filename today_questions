@@ -1,0 +1,65 @@
+React: Keys
+What are React keys: Keys are special string attributes you must include when creating lists of elements in React. They're unique identifiers that help React identify which items have changed, been added, or removed in a list.
+
+Why they're important:
+1. Performance optimization - Keys help React efficiently update the DOM
+2. Preserve component state
+3. Correct reconciliation during reordering
+4.Keys only need to be unique among siblings (not globally)
+
+
+
+Node.js single-threaded approach:
+**Event loop phases**:
+```
+   ┌───────────────────────────┐
+┌─>│           timers          │  Execute setTimeout/setInterval
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+│  │     pending callbacks     │  I/O callbacks deferred
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+│  │       idle, prepare       │  Internal use
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+│  │           poll            │  Retrieve new I/O events
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+│  │           check           │  Execute setImmediate
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+└──┤      close callbacks      │  Socket close, etc.
+
+Why it works:
+
+Non-blocking I/O: Node doesn't wait for slow operations
+Event loop: Continuously checks for completed operations
+Callbacks/Promises: Executed when operations finish
+Libuv: Delegates I/O to OS/thread pool
+Minimal memory: No thread overhead per request
+
+
+
+SQL: ACID Properties
+ACID is a set of properties that guarantee reliable database transactions, ensuring data integrity even during errors, crashes, or concurrent access.
+A - Atomicity
+Definition: A transaction is "all or nothing" - either all operations succeed, or none do. No partial transactions.
+
+C - Consistency
+Definition: Database must move from one valid state to another valid state, following all rules, constraints, and triggers. Data integrity is maintained.
+
+I - Isolation
+Definition: Concurrent transactions don't interfere with each other. Each transaction appears to execute in isolation, even when running simultaneously.
+
+D - Durability
+Definition: Once a transaction is committed, it's permanent - even if system crashes immediately after. Data survives power failures, crashes, or errors.
+
+Real-World Importance
+Banking system:
+
+Atomicity: Transfer succeeds completely or not at all
+Consistency: Total money in system stays constant
+Isolation: Your transaction doesn't interfere with others
+Durability: Confirmed transactions survive crashes
+
+Without ACID: Money disappears, accounts corrupted, lost transactions after crashes
